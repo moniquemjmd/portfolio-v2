@@ -22,9 +22,7 @@ vite.config.ts.timestamp-*
 .npmrc
 .prettierignore
 prettierrc
-.yarnrc.yml
 PLAN.md
-yarn.lock
 .vscode/settings.json
 .yarn/install-state.gz
 
