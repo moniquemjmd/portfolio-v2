@@ -1,0 +1,49 @@
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+/.svelte-kit
+/build
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+.npmrc
+.prettierignore
+prettierrc
+.yarnrc.yml
+PLAN.md
+yarn.lock
+.vscode/settings.json
+.yarn/install-state.gz
+
+graphify-out
+graphify-out/.graphify_analysis.json
+graphify-out/.graphify_ast.json
+graphify-out/.graphify_detect.json
+graphify-out/.graphify_extract.json
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/.graphify_semantic.json
+graphify-out/.graphify_uncached.txt
+graphify-out/GRAPH_REPORT.md
+graphify-out/graph.html
+graphify-out/graph.json
+graphify-out/cache/stat-index.json
+graphify-out/cache/ast/v0.9.31/1bfd90631dec79274a0fb40e25aeec19b3e49796a953bc128ac33f16e9f326bf.json
+graphify-out/cache/ast/v0.9.31/d57b9a1e48a33b81b1c0233c5cda8829e78a5360f8450cf27d158f07772bc4b5.json
+
+node_modules
+.vscode
+.yarn
