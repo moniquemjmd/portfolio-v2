@@ -1,16 +1,15 @@
 // Portfolio data for Jessawin Dejarlo
 
 export const personalInfo = {
-	name: 'Jessawin Dejarlo',
+	name: 'Monique Dejarlo',
 	title: 'Full Stack Web Developer',
 	email: 'monique.dejarlo@gmail.com',
-	phone: '09218986315',
 	location: 'Bacoor, Cavite 4102, Philippines',
 	summary:
 		'Full-stack developer with 6+ years of experience building thoughtful, efficient, and user-friendly web solutions. Known for a collaborative mindset, attention to detail, and consistent delivery on both front-end and back-end projects. Trusted to lead client-facing work and mentor team members in fast-paced, quality-focused environments.',
 	social: {
 		github: 'https://github.com/moniquejmd',
-		linkedin: 'https://linkedin.com/in/jessawin-dejardo'
+		linkedin: 'https://linkedin.com/in/monique-dejarlo'
 	}
 };
 

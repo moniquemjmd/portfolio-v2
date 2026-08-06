@@ -38,7 +38,7 @@
 
 <svelte:head>
 	<title>{personalInfo.name} — Senior Full Stack Developer</title>
-	<meta name="description" content="Engineering portfolio of Jessawin Dejarlo, Senior Full Stack Developer and Technical Lead." />
+	<meta name="description" content="Engineering portfolio of Monique Dejarlo, Senior Full Stack Developer and Technical Lead." />
 </svelte:head>
 
 <main>
