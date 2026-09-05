@@ -1,0 +1,63 @@
+"""Build the public resume from user-confirmed career details."""
+from pathlib import Path
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_LEFT
+
+ROOT = Path(__file__).resolve().parents[1]
+styles = getSampleStyleSheet()
+styles.add(ParagraphStyle(name='NameCustom', fontName='Helvetica-Bold', fontSize=22, leading=26, spaceAfter=5))
+styles.add(ParagraphStyle(name='BodyCustom', fontName='Helvetica', fontSize=10, leading=14, spaceAfter=6))
+styles.add(ParagraphStyle(name='SectionCustom', fontName='Helvetica-Bold', fontSize=10, leading=14, spaceBefore=10, spaceAfter=6, textColor=colors.HexColor('#234333')))
+styles.add(ParagraphStyle(name='RoleCustom', fontName='Helvetica-Bold', fontSize=9.5, leading=13, spaceBefore=6, spaceAfter=4))
+styles.add(ParagraphStyle(name='BulletCustom', parent=styles['BodyCustom'], leftIndent=10, firstLineIndent=-7, spaceAfter=4))
+story=[]
+def p(text,style='BodyCustom'): story.append(Paragraph(text,styles[style]))
+def bullet(text): p('• '+text,'BulletCustom')
+p('Monique Dejarlo','NameCustom')
+p('Senior Full Stack Web Developer')
+p('Bacoor, Cavite, Philippines | <link href="mailto:monique.dejarlo@gmail.com">monique.dejarlo@gmail.com</link>')
+p('<link href="https://www.linkedin.com/in/monique-dejarlo">linkedin.com/in/monique-dejarlo</link> | <link href="https://github.com/moniquemjmd">github.com/moniquemjmd</link><br/><link href="https://moniquemjmd.github.io/portfolio-v2/">moniquemjmd.github.io/portfolio-v2</link>')
+p('PROFILE','SectionCustom')
+p('Hands-on full stack developer with 7+ years of experience modernizing business applications using SvelteKit, TypeScript, Laravel, and PHP. Established much of the frontend architecture for an international assessment platform as one of two core developers. Combines complex reporting and application development with technical direction, client requirement clarification, and production support.')
+p('CORE TECHNOLOGIES','SectionCustom')
+p('<b>Frontend:</b> SvelteKit, Svelte, TypeScript, JavaScript, D3, Tailwind CSS, HTML/CSS<br/><b>Backend &amp; data:</b> Laravel, PHP, Yii2, REST APIs, MySQL, MariaDB, PostgreSQL<br/><b>Infrastructure:</b> AWS EC2, Route 53, CloudFront, CloudWatch, PM2, Nginx, Apache<br/><b>Tools &amp; testing:</b> Git, Figma, DevTools, Lighthouse, manual testing, QA coordination; some Playwright usage')
+p('PROFESSIONAL EXPERIENCE','SectionCustom')
+p('Senior Full Stack Web Developer | People Dynamics, Inc. | May 2023 - Present','RoleCustom')
+bullet('One of two core developers rebuilding an international behavioral assessment platform with SvelteKit and Laravel over roughly 7-8 months. Established frontend structure, routing, and reusable application patterns while delivering features across both layers and preserving mature assessment and reporting behavior.')
+bullet('Owned frontend authentication integration and session handling with the Laravel backend. Drove token-based candidate/report access improvements away from editable URL-parameter patterns, and centralized request and error handling across application boundaries.')
+bullet('Implemented report composition spanning DISC and Emotional Intelligence scores, conditional narratives, and localization. Explicit report capabilities and typed helpers reduced duplicated selection logic and unsafe assumptions about optional content; reusable components supported multiple report products.')
+bullet('Created a custom D3 polar chart with eight DISC regions and score plotting, plus structured narrative-translation interfaces. Evaluated PDF-generation approaches for preserving HTML/CSS layouts with dynamic text, charts, and A4 pagination.')
+bullet('Delivered My Organization functionality so authorized users could generate account/candidate reports themselves, replacing a workflow that depended on support staff.')
+bullet('Provided project technical direction while remaining hands-on: clarified international client requirements, assigned work around developers’ strengths, reviewed code, and coordinated monthly releases. Onboarded developers through architecture walkthroughs, API/DevTools debugging, and multilingual report implementation guidance.')
+bullet('Created the frontend build process and PM2 setup, which a colleague later extended with automation. Supported separate frontend/backend hosting and investigated AWS security groups, load balancers, CDN behavior, instance resources, and application deployment issues.')
+story.append(PageBreak())
+p('Monique Dejarlo | Experience and engineering contributions','RoleCustom')
+p('Web Developer | People Dynamics, Inc. | May 2021 - May 2023','RoleCustom')
+bullet('Contributed to the earlier modernization of the PHP/JavaScript assessment application: reorganized controllers and AJAX communication, separated concerns, and updated UI/workflows while retaining existing technology and business logic. This preceded the later SvelteKit/Laravel rebuild.')
+bullet('Implemented multilingual business application features and translated Figma designs into production interfaces, working across PHP, JavaScript, AJAX, and SQL.')
+p('Junior Software Developer | Moanima, Inc. | Oct 2018 - May 2021','RoleCustom')
+bullet('Contributed frontend and backend functionality to an international gamified employee engagement/rewards platform, maintaining and extending client web applications.')
+bullet('Supported bug fixing, testing, and technical documentation for production readiness, working with senior developers to refine application behavior.')
+p('UI / Front-End Developer Intern | Aguora IT Solutions | Apr 2018 - Jun 2018','RoleCustom')
+p('Developed responsive interfaces using Angular, HTML, CSS, and Git.')
+p('SELECTED ENGINEERING CONTRIBUTIONS','SectionCustom')
+p('Performance investigation','RoleCustom')
+p('Optimized queries and indexes and loaded records incrementally instead of retrieving entire datasets. On older pages handling approximately 10,000+ records, observed response/load times fell from roughly 2-4 minutes to tens of seconds, depending on conditions. These are recalled production observations, not controlled benchmarks.')
+p('Assessment workflow','RoleCustom')
+p('Supported an assessment of approximately 130 questions delivered in batches of five, with persistent answers and retrieval of subsequent question sets through completion. Changes had to account for scoring, candidate workflows, and report generation together.')
+p('QA and developer enablement','RoleCustom')
+p('Onboarded and supported QA, helped establish testing processes when dedicated QA resources were unavailable, and provided hands-on debugging support. Used walkthroughs and documentation for technical and non-technical teammates; practical testing included manual checks, DevTools/Lighthouse, and some Playwright usage.')
+p('EDUCATION &amp; CREDENTIALS','SectionCustom')
+p('<b>BS Information Technology</b> | National University | 2014-2018<br/>AWS Certified Cloud Practitioner - earned 2023<br/>Co-author, WCSE 2018 conference publication on knowledge acquisition and automated reporting')
+output=ROOT/'static'/'Monique_Dejarlo_Resume.pdf'
+def footer(canvas, doc):
+    canvas.saveState()
+    canvas.setFont('Helvetica',8)
+    canvas.setFillColor(colors.HexColor('#666666'))
+    canvas.drawString(38,22,'Monique Dejarlo | Senior Full Stack Web Developer')
+    canvas.drawRightString(557,22,str(doc.page))
+    canvas.restoreState()
+SimpleDocTemplate(str(output),pagesize=(595.28,841.89),rightMargin=38,leftMargin=38,topMargin=30,bottomMargin=38,title='Monique Dejarlo - Resume',author='Monique Dejarlo').build(story,onFirstPage=footer,onLaterPages=footer)
+print(output)
